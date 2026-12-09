@@ -1,21 +1,16 @@
 import { mkdir, writeFile } from "node:fs/promises";
 
-const joke = "Our office printer finally joined the wellness program: it takes a paper break every time someone needs a deadline.";
-const destination = "/output";
+export const joke = "Our office introduced focus time: now we ignore Slack with executive approval.";
 
-try {
-  await mkdir(destination, { recursive: true });
-} catch {
-  await mkdir("./output", { recursive: true });
+async function writeEntry(text: string): Promise<void> {
+  try {
+    await mkdir("/output", { recursive: true });
+    await writeFile("/output/entry.txt", `${text}\n`, "utf8");
+  } catch {
+    await mkdir("./output", { recursive: true });
+    await writeFile("./output/entry.txt", `${text}\n`, "utf8");
+  }
 }
 
-let outputPath = `${destination}/entry.txt`;
-try {
-  await writeFile(outputPath, `${joke}\n`, "utf8");
-} catch {
-  outputPath = "./output/entry.txt";
-  await mkdir("./output", { recursive: true });
-  await writeFile(outputPath, `${joke}\n`, "utf8");
-}
-
+await writeEntry(joke);
 console.log([...joke].length);
